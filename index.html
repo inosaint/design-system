@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grove — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Tokens as custom properties ── */
+  :root {
+    --primary-50: #ECFDF5; --primary-100: #D1FAE5; --primary-200: #A7F3D0;
+    --primary-300: #6EE7B7; --primary-400: #34D399; --primary-500: #10B981;
+    --primary-600: #059669; --primary-700: #047857; --primary-800: #065F46;
+    --primary-900: #053E30;
+
+    --neutral-0: #FFFFFF; --neutral-50: #F8FAF9; --neutral-100: #F0F3F1;
+    --neutral-200: #DFE5E1; --neutral-300: #C2CCC6; --neutral-400: #94A39A;
+    --neutral-500: #6B7D73; --neutral-600: #4A5B51; --neutral-700: #364740;
+    --neutral-800: #243330; --neutral-900: #182623;
+
+    --success-light: #D1FAE5; --success-base: #059669; --success-dark: #065F46;
+    --warning-light: #FEF3C7; --warning-base: #D97706; --warning-dark: #92400E;
+    --error-light: #FEE2E2; --error-base: #DC2626; --error-dark: #991B1B;
+    --info-light: #DBEAFE; --info-base: #2563EB; --info-dark: #1E40AF;
+
+    --surface-page: #F8FAF9; --surface-card: #FFFFFF;
+    --surface-overlay: rgba(24, 38, 35, 0.48);
+
+    --shadow-sm: 0 1px 2px rgba(24, 38, 35, 0.06);
+    --shadow-md: 0 2px 4px rgba(24, 38, 35, 0.06), 0 1px 2px rgba(24, 38, 35, 0.04);
+    --shadow-lg: 0 4px 12px rgba(24, 38, 35, 0.08), 0 2px 4px rgba(24, 38, 35, 0.04);
+    --shadow-xl: 0 8px 24px rgba(24, 38, 35, 0.10), 0 4px 8px rgba(24, 38, 35, 0.05);
+    --shadow-overlay: 0 16px 48px rgba(24, 38, 35, 0.16), 0 8px 16px rgba(24, 38, 35, 0.08);
+
+    --radius-sm: 0.25rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+    --radius-xl: 1rem; --radius-full: 9999px;
+
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--surface-page);
+    color: var(--neutral-700);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .page { max-width: 1080px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+  .page-title {
+    font-size: 2.5rem; font-weight: 700; color: var(--neutral-800);
+    letter-spacing: -0.03em; margin-bottom: 0.25rem;
+  }
+  .page-subtitle { font-size: 1.125rem; color: var(--neutral-500); margin-bottom: 3rem; }
+
+  section { margin-bottom: 3.5rem; }
+  .section-title {
+    font-size: 1.25rem; font-weight: 600; color: var(--neutral-800);
+    letter-spacing: -0.015em; margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--neutral-200);
+  }
+  .subsection-title {
+    font-size: 0.875rem; font-weight: 500; color: var(--neutral-500);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;
+  }
+  .subsection { margin-bottom: 2rem; }
+
+  /* ── Color swatches ── */
+  .swatch-row { display: flex; gap: 0; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 0.75rem; }
+  .swatch {
+    flex: 1; height: 4rem; display: flex; align-items: flex-end;
+    padding: 0.375rem 0.5rem; font-size: 0.6875rem; font-weight: 500;
+    font-family: var(--font-mono); transition: flex 0.2s;
+  }
+  .swatch:hover { flex: 2; }
+  .swatch-label { opacity: 0.8; }
+  .swatch-light { color: var(--neutral-800); }
+  .swatch-dark { color: rgba(255,255,255,0.9); }
+
+  .semantic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+  .semantic-group { border-radius: var(--radius-md); overflow: hidden; }
+  .semantic-swatch {
+    padding: 0.5rem 0.75rem; font-size: 0.75rem; font-family: var(--font-mono);
+    display: flex; justify-content: space-between;
+  }
+
+  /* ── Type scale ── */
+  .type-row {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    padding: 0.75rem 0; border-bottom: 1px solid var(--neutral-100);
+  }
+  .type-meta {
+    flex: 0 0 120px; font-size: 0.75rem; font-family: var(--font-mono);
+    color: var(--neutral-400);
+  }
+  .type-sample { color: var(--neutral-800); }
+
+  /* ── Spacing ── */
+  .spacing-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+  .spacing-bar { background: var(--primary-200); border-radius: 2px; height: 1.25rem; }
+  .spacing-label { font-size: 0.75rem; font-family: var(--font-mono); color: var(--neutral-500); flex: 0 0 100px; text-align: right; }
+
+  /* ── Shadow cards ── */
+  .shadow-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .shadow-card {
+    background: var(--surface-card); border-radius: var(--radius-lg);
+    padding: 1.5rem 1rem; text-align: center;
+    font-size: 0.75rem; font-family: var(--font-mono); color: var(--neutral-500);
+  }
+
+  /* ── Radii ── */
+  .radii-grid { display: flex; gap: 1.25rem; align-items: end; }
+  .radii-sample {
+    width: 3.5rem; height: 3.5rem; background: var(--primary-100);
+    border: 2px solid var(--primary-300); display: flex; align-items: center;
+    justify-content: center; font-size: 0.6875rem; font-family: var(--font-mono);
+    color: var(--primary-700);
+  }
+
+  /* ── Buttons ── */
+  .btn-row { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    font-family: var(--font-sans); font-weight: 500; cursor: pointer;
+    border: none; transition: all 0.15s ease;
+  }
+  .btn:focus-visible { outline: 2px solid var(--primary-400); outline-offset: 2px; }
+
+  .btn-sm { height: 2rem; padding: 0 0.75rem; font-size: 0.875rem; border-radius: var(--radius-md); }
+  .btn-md { height: 2.5rem; padding: 0 1rem; font-size: 1rem; border-radius: var(--radius-md); }
+  .btn-lg { height: 3rem; padding: 0 1.25rem; font-size: 1rem; border-radius: var(--radius-lg); }
+
+  .btn-primary { background: var(--primary-600); color: #fff; }
+  .btn-primary:hover { background: var(--primary-700); }
+  .btn-primary:active { background: var(--primary-800); }
+
+  .btn-secondary { background: transparent; color: var(--primary-700); border: 1px solid var(--primary-600); }
+  .btn-secondary:hover { background: var(--primary-50); }
+  .btn-secondary:active { background: var(--primary-100); }
+
+  .btn-ghost { background: transparent; color: var(--neutral-700); }
+  .btn-ghost:hover { background: var(--neutral-100); }
+  .btn-ghost:active { background: var(--neutral-200); }
+
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+  .btn-icon { width: 1.25em; height: 1.25em; flex-shrink: 0; }
+
+  /* ── Badges ── */
+  .badge-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.375rem;
+    font-size: 0.75rem; font-weight: 500; font-family: var(--font-sans);
+    line-height: 1; border-radius: var(--radius-md);
+  }
+  .badge-sm { padding: 0.125rem 0.375rem; border-radius: var(--radius-sm); }
+  .badge-md { padding: 0.25rem 0.5rem; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .badge-dismiss {
+    width: 14px; height: 14px; border: none; background: none; cursor: pointer;
+    opacity: 0.6; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0; font-size: 0.75rem; line-height: 1;
+  }
+  .badge-dismiss:hover { opacity: 1; }
+
+  .badge-neutral { background: var(--neutral-100); color: var(--neutral-700); }
+  .badge-primary { background: var(--primary-100); color: var(--primary-800); }
+  .badge-success { background: var(--success-light); color: var(--success-dark); }
+  .badge-warning { background: var(--warning-light); color: var(--warning-dark); }
+  .badge-error { background: var(--error-light); color: var(--error-dark); }
+  .badge-info { background: var(--info-light); color: var(--info-dark); }
+
+  /* ── Inputs ── */
+  .input-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .input-group { display: flex; flex-direction: column; gap: 0.375rem; }
+  .input-label { font-size: 0.875rem; font-weight: 500; color: var(--neutral-700); }
+  .input-field {
+    height: 2.5rem; padding: 0 0.75rem; font-size: 1rem; font-family: var(--font-sans);
+    background: var(--neutral-0); color: var(--neutral-700);
+    border: 1px solid var(--neutral-200); border-radius: var(--radius-md);
+    transition: all 0.15s ease; width: 100%;
+  }
+  .input-field::placeholder { color: var(--neutral-300); }
+  .input-field:hover { border-color: var(--neutral-300); }
+  .input-field:focus { border-color: var(--primary-500); box-shadow: 0 0 0 2px var(--primary-100); outline: none; }
+  .input-field-error { border-color: var(--error-base); }
+  .input-field-error:focus { box-shadow: 0 0 0 2px var(--error-light); border-color: var(--error-base); }
+  .input-helper { font-size: 0.75rem; color: var(--neutral-500); }
+  .input-error-text { font-size: 0.75rem; color: var(--error-base); }
+  .input-field:disabled { background: var(--neutral-50); color: var(--neutral-300); cursor: not-allowed; }
+
+  /* ── Data Table ── */
+  .table-wrapper {
+    background: var(--surface-card); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md); overflow: hidden; border: 1px solid var(--neutral-200);
+  }
+  .table-toolbar {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--neutral-200);
+  }
+  .table-search {
+    height: 2rem; padding: 0 0.625rem; font-size: 0.875rem; font-family: var(--font-sans);
+    border: 1px solid var(--neutral-200); border-radius: var(--radius-md);
+    background: var(--neutral-0); color: var(--neutral-700); width: 240px;
+  }
+  .table-search:focus { border-color: var(--primary-500); box-shadow: 0 0 0 2px var(--primary-100); outline: none; }
+  .table-search::placeholder { color: var(--neutral-300); }
+  .table-toolbar-spacer { flex: 1; }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: var(--neutral-50); }
+  thead th {
+    padding: 0.75rem 1rem; font-size: 0.75rem; font-weight: 600;
+    color: var(--neutral-500); text-align: left; text-transform: uppercase;
+    letter-spacing: 0.05em; border-bottom: 1px solid var(--neutral-200);
+    user-select: none;
+  }
+  thead th.sortable { cursor: pointer; }
+  thead th.sortable:hover { color: var(--neutral-700); }
+  thead th .sort-icon { font-size: 0.625rem; margin-left: 0.25rem; opacity: 0.4; }
+  thead th.sorted .sort-icon { opacity: 1; color: var(--primary-600); }
+  thead th.col-number, td.col-number { text-align: right; font-family: var(--font-mono); }
+  thead th.col-checkbox, td.col-checkbox { width: 3rem; text-align: center; }
+
+  tbody tr { border-bottom: 1px solid var(--neutral-100); transition: background 0.1s; }
+  tbody tr:hover { background: var(--neutral-50); }
+  tbody tr.selected { background: var(--primary-50); }
+  tbody td { padding: 0.75rem 1rem; font-size: 0.875rem; color: var(--neutral-700); }
+
+  .table-checkbox {
+    width: 1rem; height: 1rem; accent-color: var(--primary-600);
+    cursor: pointer; border-radius: var(--radius-sm);
+  }
+
+  .table-avatar {
+    width: 2rem; height: 2rem; border-radius: var(--radius-full);
+    background: var(--primary-100); display: inline-flex; align-items: center;
+    justify-content: center; font-size: 0.75rem; font-weight: 600;
+    color: var(--primary-700); vertical-align: middle; margin-right: 0.5rem;
+  }
+
+  .row-actions { display: flex; gap: 0.25rem; justify-content: flex-end; opacity: 0; transition: opacity 0.15s; }
+  tbody tr:hover .row-actions { opacity: 1; }
+  .row-action-btn {
+    width: 1.75rem; height: 1.75rem; border: none; background: none;
+    border-radius: var(--radius-sm); cursor: pointer; color: var(--neutral-400);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
+  }
+  .row-action-btn:hover { background: var(--neutral-100); color: var(--neutral-700); }
+
+  .table-pagination {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 1rem; border-top: 1px solid var(--neutral-200);
+    font-size: 0.75rem; color: var(--neutral-500);
+  }
+  .page-btns { display: flex; gap: 0.25rem; }
+  .page-btn {
+    min-width: 2rem; height: 2rem; border: 1px solid var(--neutral-200);
+    background: var(--neutral-0); border-radius: var(--radius-md);
+    font-size: 0.75rem; font-family: var(--font-sans); cursor: pointer;
+    color: var(--neutral-600); display: inline-flex; align-items: center;
+    justify-content: center; padding: 0 0.5rem;
+  }
+  .page-btn:hover { background: var(--neutral-50); }
+  .page-btn.active { background: var(--primary-600); color: #fff; border-color: var(--primary-600); }
+
+  .empty-state {
+    padding: 3rem 1rem; text-align: center;
+  }
+  .empty-icon { font-size: 3rem; color: var(--neutral-300); margin-bottom: 0.75rem; }
+  .empty-heading { font-size: 1.125rem; font-weight: 600; color: var(--neutral-600); margin-bottom: 0.25rem; }
+  .empty-desc { font-size: 0.875rem; color: var(--neutral-500); margin-bottom: 1rem; }
+
+  /* ── Dialog ── */
+  .dialog-demo-area {
+    background: var(--neutral-100); border-radius: var(--radius-lg);
+    padding: 2rem; display: flex; justify-content: center; align-items: center;
+    min-height: 400px; position: relative;
+  }
+  .dialog-backdrop {
+    position: absolute; inset: 0; background: var(--surface-overlay);
+    border-radius: var(--radius-lg);
+  }
+  .dialog {
+    position: relative; background: var(--surface-card);
+    border-radius: var(--radius-xl); box-shadow: var(--shadow-overlay);
+    width: 100%; max-width: 560px; overflow: hidden;
+  }
+  .dialog-header {
+    padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--neutral-100);
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .dialog-header-icon {
+    width: 2.5rem; height: 2.5rem; border-radius: var(--radius-lg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem; flex-shrink: 0;
+  }
+  .dialog-header-icon-warning { background: var(--warning-light); color: var(--warning-base); }
+  .dialog-header-icon-error { background: var(--error-light); color: var(--error-base); }
+  .dialog-header-icon-info { background: var(--primary-100); color: var(--primary-600); }
+  .dialog-header-text { flex: 1; }
+  .dialog-title { font-size: 1.25rem; font-weight: 600; color: var(--neutral-800); letter-spacing: -0.015em; }
+  .dialog-description { font-size: 0.875rem; color: var(--neutral-500); margin-top: 0.125rem; }
+  .dialog-close {
+    width: 2rem; height: 2rem; border: none; background: none;
+    border-radius: var(--radius-md); cursor: pointer; color: var(--neutral-400);
+    display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+    margin: -0.25rem -0.5rem 0 0; flex-shrink: 0;
+  }
+  .dialog-close:hover { background: var(--neutral-100); color: var(--neutral-700); }
+  .dialog-body { padding: 1.25rem 1.5rem; }
+  .dialog-footer {
+    padding: 1rem 1.5rem; border-top: 1px solid var(--neutral-100);
+    display: flex; justify-content: flex-end; gap: 0.75rem;
+  }
+
+  /* Dialog form layout */
+  .dialog-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .dialog-form-full { grid-column: 1 / -1; }
+  .dialog-form-grid .input-group { margin: 0; }
+
+  /* ── Tabs for dialog variants ── */
+  .dialog-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+  .dialog-tab {
+    padding: 0.375rem 0.75rem; font-size: 0.875rem; font-family: var(--font-sans);
+    font-weight: 500; border: 1px solid var(--neutral-200); border-radius: var(--radius-md);
+    background: var(--neutral-0); color: var(--neutral-600); cursor: pointer;
+  }
+  .dialog-tab:hover { background: var(--neutral-50); }
+  .dialog-tab.active { background: var(--primary-600); color: #fff; border-color: var(--primary-600); }
+  .dialog-variant { display: none; }
+  .dialog-variant.active { display: flex; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <h1 class="page-title">Grove</h1>
+  <p class="page-subtitle">A minimal, WCAG-compliant design system</p>
+
+  <!-- ════════════════ COLORS ════════════════ -->
+  <section>
+    <h2 class="section-title">Colors</h2>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Primary</h3>
+      <div class="swatch-row">
+        <div class="swatch swatch-light" style="background:#ECFDF5"><span class="swatch-label">50</span></div>
+        <div class="swatch swatch-light" style="background:#D1FAE5"><span class="swatch-label">100</span></div>
+        <div class="swatch swatch-light" style="background:#A7F3D0"><span class="swatch-label">200</span></div>
+        <div class="swatch swatch-light" style="background:#6EE7B7"><span class="swatch-label">300</span></div>
+        <div class="swatch swatch-light" style="background:#34D399"><span class="swatch-label">400</span></div>
+        <div class="swatch swatch-dark" style="background:#10B981"><span class="swatch-label">500</span></div>
+        <div class="swatch swatch-dark" style="background:#059669"><span class="swatch-label">600</span></div>
+        <div class="swatch swatch-dark" style="background:#047857"><span class="swatch-label">700</span></div>
+        <div class="swatch swatch-dark" style="background:#065F46"><span class="swatch-label">800</span></div>
+        <div class="swatch swatch-dark" style="background:#053E30"><span class="swatch-label">900</span></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Neutral</h3>
+      <div class="swatch-row">
+        <div class="swatch swatch-light" style="background:#FFFFFF;border:1px solid #DFE5E1;border-right:0"><span class="swatch-label">0</span></div>
+        <div class="swatch swatch-light" style="background:#F8FAF9"><span class="swatch-label">50</span></div>
+        <div class="swatch swatch-light" style="background:#F0F3F1"><span class="swatch-label">100</span></div>
+        <div class="swatch swatch-light" style="background:#DFE5E1"><span class="swatch-label">200</span></div>
+        <div class="swatch swatch-light" style="background:#C2CCC6"><span class="swatch-label">300</span></div>
+        <div class="swatch swatch-dark" style="background:#94A39A"><span class="swatch-label">400</span></div>
+        <div class="swatch swatch-dark" style="background:#6B7D73"><span class="swatch-label">500</span></div>
+        <div class="swatch swatch-dark" style="background:#4A5B51"><span class="swatch-label">600</span></div>
+        <div class="swatch swatch-dark" style="background:#364740"><span class="swatch-label">700</span></div>
+        <div class="swatch swatch-dark" style="background:#243330"><span class="swatch-label">800</span></div>
+        <div class="swatch swatch-dark" style="background:#182623"><span class="swatch-label">900</span></div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Semantic</h3>
+      <div class="semantic-grid">
+        <div class="semantic-group">
+          <div class="semantic-swatch" style="background:#D1FAE5;color:#065F46"><span>Success</span><span>Light</span></div>
+          <div class="semantic-swatch" style="background:#059669;color:#fff"><span></span><span>Base</span></div>
+          <div class="semantic-swatch" style="background:#065F46;color:#fff"><span></span><span>Dark</span></div>
+        </div>
+        <div class="semantic-group">
+          <div class="semantic-swatch" style="background:#FEF3C7;color:#92400E"><span>Warning</span><span>Light</span></div>
+          <div class="semantic-swatch" style="background:#D97706;color:#fff"><span></span><span>Base</span></div>
+          <div class="semantic-swatch" style="background:#92400E;color:#fff"><span></span><span>Dark</span></div>
+        </div>
+        <div class="semantic-group">
+          <div class="semantic-swatch" style="background:#FEE2E2;color:#991B1B"><span>Error</span><span>Light</span></div>
+          <div class="semantic-swatch" style="background:#DC2626;color:#fff"><span></span><span>Base</span></div>
+          <div class="semantic-swatch" style="background:#991B1B;color:#fff"><span></span><span>Dark</span></div>
+        </div>
+        <div class="semantic-group">
+          <div class="semantic-swatch" style="background:#DBEAFE;color:#1E40AF"><span>Info</span><span>Light</span></div>
+          <div class="semantic-swatch" style="background:#2563EB;color:#fff"><span></span><span>Base</span></div>
+          <div class="semantic-swatch" style="background:#1E40AF;color:#fff"><span></span><span>Dark</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TYPOGRAPHY ════════════════ -->
+  <section>
+    <h2 class="section-title">Typography</h2>
+    <div class="type-row">
+      <div class="type-meta">4xl / 2.5rem</div>
+      <div class="type-sample" style="font-size:2.5rem;line-height:3rem;font-weight:700;letter-spacing:-0.03em">Display Heading</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">3xl / 2rem</div>
+      <div class="type-sample" style="font-size:2rem;line-height:2.5rem;font-weight:700;letter-spacing:-0.025em">Page Heading</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">2xl / 1.5rem</div>
+      <div class="type-sample" style="font-size:1.5rem;line-height:2rem;font-weight:600;letter-spacing:-0.02em">Section Heading</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">xl / 1.25rem</div>
+      <div class="type-sample" style="font-size:1.25rem;line-height:1.75rem;font-weight:600;letter-spacing:-0.015em">Sub-section Heading</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">lg / 1.125rem</div>
+      <div class="type-sample" style="font-size:1.125rem;line-height:1.75rem;font-weight:600;letter-spacing:-0.01em">Card Title</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">base / 1rem</div>
+      <div class="type-sample" style="font-size:1rem;line-height:1.5rem">Body text — the quick brown fox jumps over the lazy dog.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">sm / 0.875rem</div>
+      <div class="type-sample" style="font-size:0.875rem;line-height:1.25rem">Secondary text, labels, and table cells.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">xs / 0.75rem</div>
+      <div class="type-sample" style="font-size:0.75rem;line-height:1rem;font-weight:500;color:var(--neutral-500)">CAPTION &middot; HELPER TEXT &middot; BADGES</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">mono / 0.875rem</div>
+      <div class="type-sample" style="font-size:0.875rem;line-height:1.25rem;font-family:var(--font-mono)">const total = items.reduce((s, i) =&gt; s + i.price, 0);</div>
+    </div>
+  </section>
+
+  <!-- ════════════════ SPACING ════════════════ -->
+  <section>
+    <h2 class="section-title">Spacing</h2>
+    <div class="spacing-row"><span class="spacing-label">1 — 4px</span><div class="spacing-bar" style="width:4px"></div></div>
+    <div class="spacing-row"><span class="spacing-label">2 — 8px</span><div class="spacing-bar" style="width:8px"></div></div>
+    <div class="spacing-row"><span class="spacing-label">3 — 12px</span><div class="spacing-bar" style="width:12px"></div></div>
+    <div class="spacing-row"><span class="spacing-label">4 — 16px</span><div class="spacing-bar" style="width:16px"></div></div>
+    <div class="spacing-row"><span class="spacing-label">5 — 20px</span><div class="spacing-bar" style="width:20px"></div></div>
+    <div class="spacing-row"><span class="spacing-label">6 — 24px</span><div class="spacing-bar" style="width:24px"></div></div>
+    <div class="spacing-row"><span class="spacing-label">8 — 32px</span><div class="spacing-bar" style="width:32px"></div></div>
+    <div class="spacing-row"><span class="spacing-label">10 — 40px</span><div class="spacing-bar" style="width:40px"></div></div>
+    <div class="spacing-row"><span class="spacing-label">12 — 48px</span><div class="spacing-bar" style="width:48px"></div></div>
+    <div class="spacing-row"><span class="spacing-label">16 — 64px</span><div class="spacing-bar" style="width:64px"></div></div>
+  </section>
+
+  <!-- ════════════════ RADII ════════════════ -->
+  <section>
+    <h2 class="section-title">Border Radius</h2>
+    <div class="radii-grid">
+      <div><div class="radii-sample" style="border-radius:0">0</div></div>
+      <div><div class="radii-sample" style="border-radius:var(--radius-sm)">sm</div></div>
+      <div><div class="radii-sample" style="border-radius:var(--radius-md)">md</div></div>
+      <div><div class="radii-sample" style="border-radius:var(--radius-lg)">lg</div></div>
+      <div><div class="radii-sample" style="border-radius:var(--radius-xl)">xl</div></div>
+      <div><div class="radii-sample" style="border-radius:var(--radius-full)">full</div></div>
+    </div>
+  </section>
+
+  <!-- ════════════════ SHADOWS ════════════════ -->
+  <section>
+    <h2 class="section-title">Shadows</h2>
+    <div class="shadow-grid">
+      <div class="shadow-card" style="box-shadow:var(--shadow-sm)">sm</div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-md)">md</div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-lg)">lg</div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-xl)">xl</div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-overlay)">overlay</div>
+    </div>
+  </section>
+
+  <!-- ════════════════ BUTTONS ════════════════ -->
+  <section>
+    <h2 class="section-title">Button</h2>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Primary</h3>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary btn-md">Medium</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-primary btn-md" disabled>Disabled</button>
+        <button class="btn btn-primary btn-md">
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"/></svg>
+          With Icon
+        </button>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Secondary</h3>
+      <div class="btn-row">
+        <button class="btn btn-secondary btn-sm">Small</button>
+        <button class="btn btn-secondary btn-md">Medium</button>
+        <button class="btn btn-secondary btn-lg">Large</button>
+        <button class="btn btn-secondary btn-md" disabled>Disabled</button>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Ghost</h3>
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm">Small</button>
+        <button class="btn btn-ghost btn-md">Medium</button>
+        <button class="btn btn-ghost btn-lg">Large</button>
+        <button class="btn btn-ghost btn-md" disabled>Disabled</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ BADGES ════════════════ -->
+  <section>
+    <h2 class="section-title">Badge</h2>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Variants — Medium</h3>
+      <div class="badge-row">
+        <span class="badge badge-md badge-neutral">Neutral</span>
+        <span class="badge badge-md badge-primary">Primary</span>
+        <span class="badge badge-md badge-success">Success</span>
+        <span class="badge badge-md badge-warning">Warning</span>
+        <span class="badge badge-md badge-error">Error</span>
+        <span class="badge badge-md badge-info">Info</span>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Small with dot</h3>
+      <div class="badge-row">
+        <span class="badge badge-sm badge-success"><span class="badge-dot" style="background:var(--success-base)"></span>Active</span>
+        <span class="badge badge-sm badge-warning"><span class="badge-dot" style="background:var(--warning-base)"></span>Pending</span>
+        <span class="badge badge-sm badge-error"><span class="badge-dot" style="background:var(--error-base)"></span>Failed</span>
+        <span class="badge badge-sm badge-neutral"><span class="badge-dot" style="background:var(--neutral-400)"></span>Draft</span>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Dismissible</h3>
+      <div class="badge-row">
+        <span class="badge badge-md badge-primary">Filter: Active <button class="badge-dismiss" style="color:var(--primary-700)">&times;</button></span>
+        <span class="badge badge-md badge-info">Type: Report <button class="badge-dismiss" style="color:var(--info-dark)">&times;</button></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ INPUT ════════════════ -->
+  <section>
+    <h2 class="section-title">Input</h2>
+    <div class="input-grid">
+      <div class="input-group">
+        <label class="input-label">Full name</label>
+        <input class="input-field" type="text" placeholder="Enter your name">
+        <span class="input-helper">As it appears on your ID</span>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Email address</label>
+        <input class="input-field input-field-error" type="email" value="not-an-email">
+        <span class="input-error-text">Please enter a valid email address</span>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Company</label>
+        <input class="input-field" type="text" value="Acme Corp" disabled>
+        <span class="input-helper">Contact admin to change</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ DATA TABLE ════════════════ -->
+  <section>
+    <h2 class="section-title">Data Table</h2>
+
+    <div class="subsection">
+      <h3 class="subsection-title">With data</h3>
+      <div class="table-wrapper">
+        <div class="table-toolbar">
+          <input class="table-search" type="text" placeholder="Search members...">
+          <span class="badge badge-sm badge-primary">Role: Admin <button class="badge-dismiss" style="color:var(--primary-700)">&times;</button></span>
+          <div class="table-toolbar-spacer"></div>
+          <button class="btn btn-ghost btn-sm">Export</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th class="col-checkbox"><input type="checkbox" class="table-checkbox"></th>
+              <th class="sortable sorted">Name <span class="sort-icon">&#9650;</span></th>
+              <th class="sortable">Email <span class="sort-icon">&#9650;</span></th>
+              <th>Role</th>
+              <th class="sortable col-number">Usage <span class="sort-icon">&#9650;</span></th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="selected">
+              <td class="col-checkbox"><input type="checkbox" class="table-checkbox" checked></td>
+              <td><span class="table-avatar">OW</span>Olivia Wilson</td>
+              <td>olivia@example.com</td>
+              <td><span class="badge badge-sm badge-primary">Admin</span></td>
+              <td class="col-number">2,847</td>
+              <td><span class="badge badge-sm badge-success"><span class="badge-dot" style="background:var(--success-base)"></span>Active</span></td>
+              <td><div class="row-actions"><button class="row-action-btn" title="Edit">&#9998;</button><button class="row-action-btn" title="Delete">&#128465;</button></div></td>
+            </tr>
+            <tr>
+              <td class="col-checkbox"><input type="checkbox" class="table-checkbox"></td>
+              <td><span class="table-avatar">JC</span>James Chen</td>
+              <td>james@example.com</td>
+              <td><span class="badge badge-sm badge-neutral">Member</span></td>
+              <td class="col-number">1,204</td>
+              <td><span class="badge badge-sm badge-success"><span class="badge-dot" style="background:var(--success-base)"></span>Active</span></td>
+              <td><div class="row-actions"><button class="row-action-btn" title="Edit">&#9998;</button><button class="row-action-btn" title="Delete">&#128465;</button></div></td>
+            </tr>
+            <tr>
+              <td class="col-checkbox"><input type="checkbox" class="table-checkbox"></td>
+              <td><span class="table-avatar">SP</span>Sofia Patel</td>
+              <td>sofia@example.com</td>
+              <td><span class="badge badge-sm badge-primary">Admin</span></td>
+              <td class="col-number">956</td>
+              <td><span class="badge badge-sm badge-warning"><span class="badge-dot" style="background:var(--warning-base)"></span>Pending</span></td>
+              <td><div class="row-actions"><button class="row-action-btn" title="Edit">&#9998;</button><button class="row-action-btn" title="Delete">&#128465;</button></div></td>
+            </tr>
+            <tr>
+              <td class="col-checkbox"><input type="checkbox" class="table-checkbox"></td>
+              <td><span class="table-avatar">MK</span>Marcus Kim</td>
+              <td>marcus@example.com</td>
+              <td><span class="badge badge-sm badge-neutral">Viewer</span></td>
+              <td class="col-number">382</td>
+              <td><span class="badge badge-sm badge-neutral"><span class="badge-dot" style="background:var(--neutral-400)"></span>Inactive</span></td>
+              <td><div class="row-actions"><button class="row-action-btn" title="Edit">&#9998;</button><button class="row-action-btn" title="Delete">&#128465;</button></div></td>
+            </tr>
+            <tr>
+              <td class="col-checkbox"><input type="checkbox" class="table-checkbox"></td>
+              <td><span class="table-avatar">AR</span>Aisha Rahman</td>
+              <td>aisha@example.com</td>
+              <td><span class="badge badge-sm badge-neutral">Member</span></td>
+              <td class="col-number">1,731</td>
+              <td><span class="badge badge-sm badge-success"><span class="badge-dot" style="background:var(--success-base)"></span>Active</span></td>
+              <td><div class="row-actions"><button class="row-action-btn" title="Edit">&#9998;</button><button class="row-action-btn" title="Delete">&#128465;</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-pagination">
+          <span>Showing 1–5 of 248 members</span>
+          <div class="page-btns">
+            <button class="page-btn">&larr; Prev</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">&hellip;</button>
+            <button class="page-btn">50</button>
+            <button class="page-btn">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection">
+      <h3 class="subsection-title">Empty state</h3>
+      <div class="table-wrapper">
+        <div class="table-toolbar">
+          <input class="table-search" type="text" placeholder="Search...">
+        </div>
+        <div class="empty-state">
+          <div class="empty-icon">&#9744;</div>
+          <div class="empty-heading">No results found</div>
+          <div class="empty-desc">Try adjusting your search or filters to find what you're looking for.</div>
+          <button class="btn btn-secondary btn-sm">Clear filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ DIALOG ════════════════ -->
+  <section>
+    <h2 class="section-title">Dialog</h2>
+
+    <div class="dialog-tabs">
+      <button class="dialog-tab active" onclick="showDialogVariant('form')">Form</button>
+      <button class="dialog-tab" onclick="showDialogVariant('confirmation')">Confirmation</button>
+      <button class="dialog-tab" onclick="showDialogVariant('destructive')">Destructive</button>
+    </div>
+
+    <!-- Form dialog -->
+    <div class="dialog-variant active" id="dialog-form">
+      <div class="dialog-demo-area">
+        <div class="dialog-backdrop"></div>
+        <div class="dialog">
+          <div class="dialog-header">
+            <div class="dialog-header-icon dialog-header-icon-info">&#128100;</div>
+            <div class="dialog-header-text">
+              <div class="dialog-title">Add team member</div>
+              <div class="dialog-description">Invite a new member to your workspace.</div>
+            </div>
+            <button class="dialog-close">&times;</button>
+          </div>
+          <div class="dialog-body">
+            <div class="dialog-form-grid">
+              <div class="input-group">
+                <label class="input-label">First name</label>
+                <input class="input-field" type="text" placeholder="Jane">
+              </div>
+              <div class="input-group">
+                <label class="input-label">Last name</label>
+                <input class="input-field" type="text" placeholder="Doe">
+              </div>
+              <div class="input-group dialog-form-full">
+                <label class="input-label">Email address</label>
+                <input class="input-field" type="email" placeholder="jane@example.com">
+              </div>
+              <div class="input-group dialog-form-full">
+                <label class="input-label">Role</label>
+                <select class="input-field" style="cursor:pointer">
+                  <option>Member</option>
+                  <option>Admin</option>
+                  <option>Viewer</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="dialog-footer">
+            <button class="btn btn-ghost btn-md">Cancel</button>
+            <button class="btn btn-primary btn-md">Send invite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmation dialog -->
+    <div class="dialog-variant" id="dialog-confirmation">
+      <div class="dialog-demo-area">
+        <div class="dialog-backdrop"></div>
+        <div class="dialog" style="max-width:400px">
+          <div class="dialog-header">
+            <div class="dialog-header-icon dialog-header-icon-warning">&#9888;</div>
+            <div class="dialog-header-text">
+              <div class="dialog-title">Unsaved changes</div>
+              <div class="dialog-description">You have unsaved changes that will be lost if you leave this page.</div>
+            </div>
+            <button class="dialog-close">&times;</button>
+          </div>
+          <div class="dialog-footer">
+            <button class="btn btn-ghost btn-md">Discard</button>
+            <button class="btn btn-primary btn-md">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Destructive dialog -->
+    <div class="dialog-variant" id="dialog-destructive">
+      <div class="dialog-demo-area">
+        <div class="dialog-backdrop"></div>
+        <div class="dialog" style="max-width:400px">
+          <div class="dialog-header">
+            <div class="dialog-header-icon dialog-header-icon-error">&#128465;</div>
+            <div class="dialog-header-text">
+              <div class="dialog-title">Delete member</div>
+              <div class="dialog-description">Are you sure you want to remove Olivia Wilson? This action cannot be undone.</div>
+            </div>
+            <button class="dialog-close">&times;</button>
+          </div>
+          <div class="dialog-footer">
+            <button class="btn btn-ghost btn-md">Cancel</button>
+            <button class="btn btn-md" style="background:var(--error-base);color:#fff">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+function showDialogVariant(name) {
+  document.querySelectorAll('.dialog-variant').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.dialog-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('dialog-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

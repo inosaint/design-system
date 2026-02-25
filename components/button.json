@@ -1,0 +1,71 @@
+{
+  "name": "Button",
+  "description": "Primary action trigger. Supports three variants, three sizes, and icon placement.",
+
+  "variants": {
+    "primary": {
+      "background": "primary.600",
+      "color": "#FFFFFF",
+      "border": "none",
+      "hover": { "background": "primary.700" },
+      "active": { "background": "primary.800" },
+      "focus": { "ring": "2px solid primary.400", "ringOffset": "2px" }
+    },
+    "secondary": {
+      "background": "transparent",
+      "color": "primary.700",
+      "border": "1px solid primary.600",
+      "hover": { "background": "primary.50" },
+      "active": { "background": "primary.100" },
+      "focus": { "ring": "2px solid primary.400", "ringOffset": "2px" }
+    },
+    "ghost": {
+      "background": "transparent",
+      "color": "neutral.700",
+      "border": "none",
+      "hover": { "background": "neutral.100" },
+      "active": { "background": "neutral.200" },
+      "focus": { "ring": "2px solid primary.400", "ringOffset": "2px" }
+    }
+  },
+
+  "sizes": {
+    "sm": {
+      "height": "2rem",
+      "paddingX": "spacing.3",
+      "fontSize": "sm",
+      "iconSize": "16px",
+      "radius": "radii.md"
+    },
+    "md": {
+      "height": "2.5rem",
+      "paddingX": "spacing.4",
+      "fontSize": "base",
+      "iconSize": "20px",
+      "radius": "radii.md"
+    },
+    "lg": {
+      "height": "3rem",
+      "paddingX": "spacing.5",
+      "fontSize": "base",
+      "iconSize": "20px",
+      "radius": "radii.lg"
+    }
+  },
+
+  "states": {
+    "disabled": {
+      "opacity": 0.5,
+      "cursor": "not-allowed"
+    },
+    "loading": {
+      "description": "Shows a spinner icon replacing the leading icon or inline before text. Text remains visible but dimmed."
+    }
+  },
+
+  "slots": {
+    "leadingIcon": { "optional": true },
+    "label": { "required": true },
+    "trailingIcon": { "optional": true }
+  }
+}

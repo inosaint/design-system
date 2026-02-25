@@ -1,0 +1,52 @@
+{
+  "name": "Badge",
+  "description": "Small status label for categorization and counts.",
+
+  "variants": {
+    "neutral": {
+      "background": "neutral.100",
+      "color": "neutral.700"
+    },
+    "primary": {
+      "background": "primary.100",
+      "color": "primary.800"
+    },
+    "success": {
+      "background": "semantic.success.light",
+      "color": "semantic.success.dark"
+    },
+    "warning": {
+      "background": "semantic.warning.light",
+      "color": "semantic.warning.dark"
+    },
+    "error": {
+      "background": "semantic.error.light",
+      "color": "semantic.error.dark"
+    },
+    "info": {
+      "background": "semantic.info.light",
+      "color": "semantic.info.dark"
+    }
+  },
+
+  "sizes": {
+    "sm": {
+      "paddingX": "spacing.1",
+      "paddingY": "2px",
+      "fontSize": "xs",
+      "radius": "radii.sm"
+    },
+    "md": {
+      "paddingX": "spacing.2",
+      "paddingY": "spacing.1",
+      "fontSize": "xs",
+      "radius": "radii.md"
+    }
+  },
+
+  "slots": {
+    "leadingDot": { "optional": true, "size": "6px", "description": "Status dot indicator" },
+    "label": { "required": true },
+    "dismiss": { "optional": true, "description": "Close/remove button for dismissible badges" }
+  }
+}

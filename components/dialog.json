@@ -1,0 +1,110 @@
+{
+  "name": "Dialog",
+  "description": "Modal dialog for focused tasks, confirmations, and forms. Supports stacking, size variants, and complex content composition.",
+
+  "sizes": {
+    "sm": { "width": "400px", "description": "Confirmations, simple messages" },
+    "md": { "width": "560px", "description": "Forms, standard content" },
+    "lg": { "width": "720px", "description": "Complex forms, multi-column layouts" },
+    "fullscreen": { "width": "100vw", "height": "100vh", "description": "Immersive tasks, mobile" }
+  },
+
+  "anatomy": {
+    "overlay": {
+      "background": "surface.overlay",
+      "animation": { "type": "fade", "duration": "150ms" }
+    },
+
+    "container": {
+      "background": "surface.card",
+      "radius": "radii.xl",
+      "shadow": "shadows.overlay",
+      "maxHeight": "85vh",
+      "animation": { "type": "scale-fade", "duration": "200ms", "easing": "ease-out" }
+    },
+
+    "header": {
+      "paddingX": "spacing.6",
+      "paddingY": "spacing.4",
+      "borderBottom": "1px solid neutral.100",
+      "slots": {
+        "icon": { "optional": true, "size": "24px", "description": "Leading icon for context" },
+        "title": { "style": "heading-3" },
+        "description": { "style": "body-small", "color": "neutral.500", "optional": true },
+        "closeButton": {
+          "position": "top-right",
+          "variant": "ghost",
+          "icon": "x",
+          "size": "sm",
+          "accessibilityLabel": "Close dialog"
+        }
+      }
+    },
+
+    "body": {
+      "paddingX": "spacing.6",
+      "paddingY": "spacing.4",
+      "overflow": "auto",
+      "description": "Scrollable content area. Can contain any composition of components."
+    },
+
+    "footer": {
+      "paddingX": "spacing.6",
+      "paddingY": "spacing.4",
+      "borderTop": "1px solid neutral.100",
+      "layout": "flex, justify-end, gap spacing.3",
+      "slots": {
+        "secondaryAction": { "component": "Button", "variant": "ghost", "optional": true },
+        "primaryAction": { "component": "Button", "variant": "primary" }
+      }
+    }
+  },
+
+  "presets": {
+    "confirmation": {
+      "size": "sm",
+      "icon": { "color": "semantic.warning.base" },
+      "description": "Are-you-sure pattern with cancel + confirm",
+      "footer": {
+        "secondaryAction": { "label": "Cancel" },
+        "primaryAction": { "label": "Confirm" }
+      }
+    },
+    "destructive": {
+      "size": "sm",
+      "icon": { "color": "semantic.error.base" },
+      "description": "Delete/remove confirmation with danger-styled confirm button",
+      "footer": {
+        "secondaryAction": { "label": "Cancel" },
+        "primaryAction": { "label": "Delete", "color": "error.base" }
+      }
+    },
+    "form": {
+      "size": "md",
+      "description": "Contains a form in the body area. Footer actions act as submit/cancel."
+    }
+  },
+
+  "behavior": {
+    "closeOn": {
+      "overlayClick": true,
+      "escapeKey": true,
+      "closeButton": true
+    },
+    "focusTrap": true,
+    "returnFocusOnClose": true,
+    "preventBodyScroll": true,
+    "stacking": {
+      "description": "Multiple dialogs can stack. Each new dialog overlays the previous with a dimmed backdrop.",
+      "maxDepth": 3
+    }
+  },
+
+  "accessibility": {
+    "role": "dialog",
+    "ariaModal": true,
+    "ariaLabelledBy": "header.title",
+    "ariaDescribedBy": "header.description",
+    "initialFocus": "first focusable element in body, or primary action"
+  }
+}

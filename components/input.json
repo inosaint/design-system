@@ -1,0 +1,53 @@
+{
+  "name": "Input",
+  "description": "Text input field with label, helper text, and validation states.",
+
+  "anatomy": {
+    "label": {
+      "style": "label",
+      "position": "above",
+      "required": true
+    },
+    "field": {
+      "background": "neutral.0",
+      "border": "1px solid neutral.200",
+      "radius": "radii.md",
+      "height": "2.5rem",
+      "paddingX": "spacing.3",
+      "fontSize": "base",
+      "color": "neutral.700",
+      "placeholder": { "color": "neutral.300" }
+    },
+    "helperText": {
+      "style": "caption",
+      "position": "below",
+      "optional": true
+    },
+    "leadingIcon": { "optional": true, "size": "20px", "color": "neutral.400" },
+    "trailingIcon": { "optional": true, "size": "20px", "color": "neutral.400" }
+  },
+
+  "states": {
+    "default": {
+      "border": "1px solid neutral.200"
+    },
+    "hover": {
+      "border": "1px solid neutral.300"
+    },
+    "focus": {
+      "border": "1px solid primary.500",
+      "ring": "2px solid primary.100"
+    },
+    "error": {
+      "border": "1px solid error.base",
+      "ring": "2px solid error.light",
+      "helperText": { "color": "error.base" },
+      "trailingIcon": { "icon": "alert-circle", "color": "error.base" }
+    },
+    "disabled": {
+      "background": "neutral.50",
+      "color": "neutral.300",
+      "cursor": "not-allowed"
+    }
+  }
+}

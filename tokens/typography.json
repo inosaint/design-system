@@ -1,0 +1,78 @@
+{
+  "typography": {
+    "fontFamilies": {
+      "sans":  { "value": "'Inter', system-ui, -apple-system, sans-serif", "usage": "All UI text" },
+      "mono":  { "value": "'JetBrains Mono', 'Fira Code', ui-monospace, monospace", "usage": "Code, tabular data" }
+    },
+
+    "fontWeights": {
+      "regular":  { "value": 400 },
+      "medium":   { "value": 500 },
+      "semibold": { "value": 600 },
+      "bold":     { "value": 700 }
+    },
+
+    "typeScale": {
+      "xs": {
+        "fontSize": "0.75rem",
+        "lineHeight": "1rem",
+        "letterSpacing": "0.01em",
+        "usage": "Captions, badges, helper text"
+      },
+      "sm": {
+        "fontSize": "0.875rem",
+        "lineHeight": "1.25rem",
+        "letterSpacing": "0",
+        "usage": "Secondary text, table cells, form labels"
+      },
+      "base": {
+        "fontSize": "1rem",
+        "lineHeight": "1.5rem",
+        "letterSpacing": "0",
+        "usage": "Body text, inputs, buttons"
+      },
+      "lg": {
+        "fontSize": "1.125rem",
+        "lineHeight": "1.75rem",
+        "letterSpacing": "-0.01em",
+        "usage": "Lead paragraphs, card titles"
+      },
+      "xl": {
+        "fontSize": "1.25rem",
+        "lineHeight": "1.75rem",
+        "letterSpacing": "-0.015em",
+        "usage": "Section headings"
+      },
+      "2xl": {
+        "fontSize": "1.5rem",
+        "lineHeight": "2rem",
+        "letterSpacing": "-0.02em",
+        "usage": "Page sub-headings"
+      },
+      "3xl": {
+        "fontSize": "2rem",
+        "lineHeight": "2.5rem",
+        "letterSpacing": "-0.025em",
+        "usage": "Page headings"
+      },
+      "4xl": {
+        "fontSize": "2.5rem",
+        "lineHeight": "3rem",
+        "letterSpacing": "-0.03em",
+        "usage": "Hero / display headings"
+      }
+    },
+
+    "textStyles": {
+      "heading-1":   { "scale": "3xl",  "weight": "bold",     "color": "neutral.800" },
+      "heading-2":   { "scale": "2xl",  "weight": "semibold", "color": "neutral.800" },
+      "heading-3":   { "scale": "xl",   "weight": "semibold", "color": "neutral.800" },
+      "heading-4":   { "scale": "lg",   "weight": "semibold", "color": "neutral.700" },
+      "body":        { "scale": "base", "weight": "regular",  "color": "neutral.700" },
+      "body-small":  { "scale": "sm",   "weight": "regular",  "color": "neutral.700" },
+      "caption":     { "scale": "xs",   "weight": "medium",   "color": "neutral.500" },
+      "label":       { "scale": "sm",   "weight": "medium",   "color": "neutral.700" },
+      "code":        { "scale": "sm",   "weight": "regular",  "color": "neutral.700", "family": "mono" }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "name": "DataTable",
+  "description": "Complex data display with sorting, row selection, pagination, and inline actions. Composed of multiple sub-components.",
+
+  "anatomy": {
+    "toolbar": {
+      "description": "Top bar with search, filters, and bulk actions",
+      "height": "3rem",
+      "paddingX": "spacing.4",
+      "background": "neutral.0",
+      "borderBottom": "1px solid neutral.200",
+      "slots": {
+        "search": { "component": "Input", "size": "sm", "optional": true },
+        "filters": { "description": "Filter badge group", "optional": true },
+        "bulkActions": { "description": "Visible when rows are selected", "optional": true },
+        "trailingActions": { "description": "Export, column toggle, etc.", "optional": true }
+      }
+    },
+
+    "header": {
+      "background": "neutral.50",
+      "borderBottom": "1px solid neutral.200",
+      "cell": {
+        "paddingX": "spacing.4",
+        "paddingY": "spacing.3",
+        "fontSize": "xs",
+        "fontWeight": "semibold",
+        "color": "neutral.500",
+        "textTransform": "uppercase",
+        "letterSpacing": "0.05em"
+      },
+      "sortable": {
+        "cursor": "pointer",
+        "hover": { "color": "neutral.700" },
+        "activeIcon": { "color": "primary.600" }
+      },
+      "checkbox": { "width": "3rem", "description": "Select-all column" }
+    },
+
+    "row": {
+      "borderBottom": "1px solid neutral.100",
+      "cell": {
+        "paddingX": "spacing.4",
+        "paddingY": "spacing.3",
+        "fontSize": "sm",
+        "color": "neutral.700"
+      },
+      "states": {
+        "default": { "background": "neutral.0" },
+        "hover": { "background": "neutral.50" },
+        "selected": { "background": "primary.50" },
+        "striped": { "background": "neutral.50", "description": "Alternating rows, opt-in" }
+      },
+      "inlineActions": {
+        "visibility": "on-hover",
+        "position": "trailing",
+        "description": "Row-level action buttons (edit, delete, etc.)"
+      }
+    },
+
+    "emptyState": {
+      "paddingY": "spacing.12",
+      "icon": { "size": "48px", "color": "neutral.300" },
+      "heading": { "style": "heading-4", "color": "neutral.600" },
+      "description": { "style": "body-small", "color": "neutral.500" },
+      "action": { "component": "Button", "variant": "secondary", "optional": true }
+    },
+
+    "pagination": {
+      "borderTop": "1px solid neutral.200",
+      "paddingX": "spacing.4",
+      "paddingY": "spacing.3",
+      "slots": {
+        "rowCount": { "style": "caption", "description": "e.g. 'Showing 1-10 of 248'" },
+        "rowsPerPage": { "description": "Dropdown: 10, 25, 50, 100" },
+        "pageNavigation": { "description": "Previous / page numbers / Next" }
+      }
+    }
+  },
+
+  "columnTypes": {
+    "text":     { "align": "left" },
+    "number":   { "align": "right", "fontFamily": "mono" },
+    "badge":    { "align": "left", "component": "Badge" },
+    "avatar":   { "align": "left", "size": "2rem", "radius": "full" },
+    "actions":  { "align": "right", "sticky": true }
+  },
+
+  "features": {
+    "sorting": {
+      "directions": ["asc", "desc", "none"],
+      "multiColumn": false,
+      "defaultDirection": "asc"
+    },
+    "selection": {
+      "mode": ["none", "single", "multi"],
+      "defaultMode": "none",
+      "selectAllBehavior": "current-page"
+    },
+    "resizableColumns": {
+      "minWidth": "80px",
+      "handle": { "width": "4px", "color": "primary.400", "visibility": "on-hover" }
+    }
+  }
+}

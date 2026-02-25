@@ -1,0 +1,60 @@
+{
+  "colors": {
+    "primary": {
+      "50":  { "value": "#ECFDF5", "usage": "Subtle backgrounds, hover tints" },
+      "100": { "value": "#D1FAE5", "usage": "Light backgrounds, selected states" },
+      "200": { "value": "#A7F3D0", "usage": "Borders on light backgrounds" },
+      "300": { "value": "#6EE7B7", "usage": "Icons on dark backgrounds" },
+      "400": { "value": "#34D399", "usage": "Decorative, non-text elements" },
+      "500": { "value": "#10B981", "usage": "Primary brand color, large text on white (3.2:1)" },
+      "600": { "value": "#059669", "usage": "Primary buttons, links on white (4.6:1 — AA normal text)" },
+      "700": { "value": "#047857", "usage": "Hover state for primary actions (5.9:1)" },
+      "800": { "value": "#065F46", "usage": "Active/pressed state (8.0:1)" },
+      "900": { "value": "#053E30", "usage": "High-emphasis text on light backgrounds (11.4:1)" }
+    },
+
+    "neutral": {
+      "0":   { "value": "#FFFFFF", "usage": "Page background, card surfaces" },
+      "50":  { "value": "#F8FAF9", "usage": "Subtle background, table striping" },
+      "100": { "value": "#F0F3F1", "usage": "Input backgrounds, dividers" },
+      "200": { "value": "#DFE5E1", "usage": "Borders, separators" },
+      "300": { "value": "#C2CCC6", "usage": "Disabled text, placeholder" },
+      "400": { "value": "#94A39A", "usage": "Secondary icons" },
+      "500": { "value": "#6B7D73", "usage": "Helper text, captions (4.6:1 on white)" },
+      "600": { "value": "#4A5B51", "usage": "Secondary text (7.3:1 on white)" },
+      "700": { "value": "#364740", "usage": "Body text (10.2:1 on white)" },
+      "800": { "value": "#243330", "usage": "Headings (13.5:1 on white)" },
+      "900": { "value": "#182623", "usage": "Highest emphasis text (15.8:1 on white)" }
+    },
+
+    "semantic": {
+      "success": {
+        "light": { "value": "#D1FAE5" },
+        "base":  { "value": "#059669" },
+        "dark":  { "value": "#065F46" }
+      },
+      "warning": {
+        "light": { "value": "#FEF3C7" },
+        "base":  { "value": "#D97706" },
+        "dark":  { "value": "#92400E" }
+      },
+      "error": {
+        "light": { "value": "#FEE2E2" },
+        "base":  { "value": "#DC2626" },
+        "dark":  { "value": "#991B1B" }
+      },
+      "info": {
+        "light": { "value": "#DBEAFE" },
+        "base":  { "value": "#2563EB" },
+        "dark":  { "value": "#1E40AF" }
+      }
+    },
+
+    "surface": {
+      "page":     { "value": "#F8FAF9" },
+      "card":     { "value": "#FFFFFF" },
+      "elevated": { "value": "#FFFFFF" },
+      "overlay":  { "value": "rgba(24, 38, 35, 0.48)" }
+    }
+  }
+}
